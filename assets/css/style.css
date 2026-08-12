@@ -1863,3 +1863,90 @@ html[dir="rtl"] .btn-back-to-top {
     }
 }
 
+/* Dashboard Sidebar Toggle Visibility Default */
+.dashboard-sidebar-toggle {
+    display: none !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE SPACING ADJUSTMENTS (MOBILE, TABLET, AND 1024px VIEWPORTS)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    /* 1. Remove redundant padding inside page banner containers to avoid double-stacking */
+    section.py-5 .container.py-5 {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    /* 2. Reduce general vertical padding utility classes */
+    .py-5 {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+
+    /* 3. Reduce vertical margin utility classes */
+    .my-5 {
+        margin-top: 2.5rem !important;
+        margin-bottom: 2.5rem !important;
+    }
+    .mb-5 {
+        margin-bottom: 2.5rem !important;
+    }
+
+    /* 4. Client Dashboard specific layout adjustments */
+    .cinematic-hero-section {
+        height: 25vh !important;
+        min-height: 180px !important;
+    }
+    .cinematic-hero-section .container.py-5 {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+    .dashboard-main {
+        padding: 2.5rem 0 !important;
+    }
+
+    /* 5. Center and expand dashboard panel workspace column when sidebar is off-canvas */
+    #client-dashboard-workspace .col-lg-9 {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* 6. Show dashboard sidebar toggle hamburger menu button */
+    .dashboard-sidebar-toggle {
+        display: inline-flex !important;
+    }
+}
+
+@media (max-width: 768px) {
+    /* 1. Further reduce general vertical padding utility classes on mobile & small tablet views */
+    .py-5 {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+
+    /* 2. Further reduce vertical margin utility classes on mobile & small tablet views */
+    .my-5 {
+        margin-top: 1.5rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+    .mb-5 {
+        margin-bottom: 1.5rem !important;
+    }
+
+    /* 3. Further reduce dashboard page spacing on mobile & small tablet views */
+    .dashboard-main {
+        padding: 1.5rem 0 !important;
+    }
+}
+
+/* Ensure side-by-side dashboard widget cards inside columns stretch to the same height */
+@media (min-width: 768px) {
+    .row > [class*="col-"] > .dashboard-widget-card {
+        height: 100%;
+        margin-bottom: 0;
+    }
+}
+
+
+
