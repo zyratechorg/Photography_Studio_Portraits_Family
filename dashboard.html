@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Access your photography client portal to manage sessions, choose package types, download finished files, or view session statuses.">
     <title>Client Dashboard | Aura & Light Studio</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
     <!-- Stylesheets -->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
@@ -17,20 +19,26 @@
 </head>
 <body>
 
-    <!-- Centered Brand Header with Action Toolbar -->
-    <header class="py-4 border-bottom" style="background-color: var(--color-surface); border-color: var(--glass-border) !important;">
+    <!-- Fixed Brand Header with Action Toolbar -->
+    <header class="py-4 border-bottom sticky-top shadow-sm" style="background-color: var(--color-surface); border-color: var(--glass-border) !important; position: sticky; top: 0; z-index: 1000;">
         <div class="container d-flex justify-content-between align-items-center">
-            <!-- Left spacer for balance -->
-            <div style="width: 170px;" class="d-none d-md-block"></div>
             
-            <!-- Centered Brand Logo -->
-            <a href="index.html" class="navbar-brand-logo text-center m-0" style="font-size: 2.2rem;"><i class="fas fa-camera text-accent me-2"></i>AURA & LIGHT</a>
+            <!-- Brand Logo aligned to left corner -->
+            <a href="index.html" class="navbar-brand-logo m-0"><i class="fas fa-camera text-accent me-2"></i>AURA & LIGHT</a>
             
             <!-- Right side Action Toolbar -->
-            <div class="d-flex align-items-center gap-2" style="width: 170px; justify-content: flex-end;">
+            <div class="d-flex align-items-center gap-2 dashboard-header-toolbar">
+                <!-- Admin view icon button -->
+                <a href="#" class="nav-theme-btn" aria-label="Admin View" style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none;" onclick="alert('Admin Panel view toggle! (UI Mock Only)');">
+                    <i class="fas fa-user-shield"></i>
+                </a>
                 <button id="rtl-toggle-btn" class="nav-theme-btn" aria-label="Toggle RTL Mode" style="font-family: var(--font-alt); font-size: 0.75rem; font-weight: 500;">RTL</button>
                 <button id="theme-toggle-btn" class="nav-theme-btn" aria-label="Toggle Theme">
                     <i class="fas fa-moon"></i>
+                </button>
+                <!-- Dashboard Sidebar Toggle Hamburger Button (Mobile & Tab) -->
+                <button class="nav-theme-btn d-lg-none" id="btn-dashboard-sidebar-toggle" aria-label="Toggle Dashboard Menu" style="display: inline-flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-bars"></i>
                 </button>
             </div>
         </div>
@@ -45,13 +53,14 @@
     </section>
 
     <!-- Main Workspace Container -->
-    <main style="padding: 5rem 0;" class="reveal-fade-up">
+    <main style="padding: 5rem 0;">
         <div class="container">
             <div id="client-dashboard-workspace">
+
                 <div class="row">
                     <!-- Sidebar Menu -->
-                    <div class="col-lg-3">
-                        <div class="glass-card p-3 mb-4">
+                    <div class="col-lg-3 dashboard-sidebar-col">
+                        <div class="glass-card p-3 mb-4 reveal-fade-up">
                             <div class="text-center py-4 border-bottom mb-3" style="border-color: var(--glass-border) !important;">
                                 <h4 class="font-alt m-0" style="font-size: 1.2rem; font-weight: 500; color: var(--color-text-primary);">Marcus Vance</h4>
                                 <p class="text-accent small font-alt mb-0" style="color: var(--color-accent);">Client Level: Gold Member</p>
@@ -87,7 +96,7 @@
                     </div>
 
                     <!-- Panel Display Workspace -->
-                    <div class="col-lg-9">
+                    <div class="col-lg-9 reveal-fade-up">
 
                         <!-- Panel A: Overview -->
                         <div id="overview-tab-panel" class="dashboard-tab-panel">
@@ -222,29 +231,29 @@
                             <div class="glass-card">
                                 <h3 class="font-alt mb-3" style="font-size: 1.8rem;">Delivered Photo Proofs</h3>
                                 <p class="text-muted small">Hover over any high-resolution image to download or favorite.</p>
-                                <div class="row g-3">
-                                    <div class="col-md-4 col-6">
-                                        <div class="position-relative overflow-hidden rounded mb-2" style="height: 200px; border: 1px solid var(--glass-border);">
+                                <div class="row g-3 justify-content-center">
+                                    <div class="col-md-4 col-12">
+                                        <div class="gallery-hover-container rounded mb-2" style="height: 200px; border: 1px solid var(--glass-border);">
                                             <img src="assets/images/portraits/portrait1.jpg" alt="Proof 1" style="width: 100%; height: 100%; object-fit: cover;">
-                                            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center gap-2" style="background: rgba(2, 6, 23, 0.65); opacity: 0; transition: opacity 0.3s ease;" onmouseover="this.style.opacity=1;" onmouseout="this.style.opacity=0;">
+                                            <div class="gallery-hover-overlay">
                                                 <a href="assets/images/portraits/portrait1.jpg" download class="btn btn-sm btn-light" style="padding: 0.25rem 0.5rem;"><i class="fas fa-download"></i></a>
                                                 <button class="btn btn-sm btn-outline-light" onclick="this.classList.toggle('btn-danger'); this.classList.toggle('btn-outline-light');" style="padding: 0.25rem 0.5rem;"><i class="fas fa-heart"></i></button>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-4 col-6">
-                                        <div class="position-relative overflow-hidden rounded mb-2" style="height: 200px; border: 1px solid var(--glass-border);">
+                                    <div class="col-md-4 col-12">
+                                        <div class="gallery-hover-container rounded mb-2" style="height: 200px; border: 1px solid var(--glass-border);">
                                             <img src="assets/images/families/family1.jpg" alt="Proof 2" style="width: 100%; height: 100%; object-fit: cover;">
-                                            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center gap-2" style="background: rgba(2, 6, 23, 0.65); opacity: 0; transition: opacity 0.3s ease;" onmouseover="this.style.opacity=1;" onmouseout="this.style.opacity=0;">
+                                            <div class="gallery-hover-overlay">
                                                 <a href="assets/images/families/family1.jpg" download class="btn btn-sm btn-light" style="padding: 0.25rem 0.5rem;"><i class="fas fa-download"></i></a>
                                                 <button class="btn btn-sm btn-outline-light" onclick="this.classList.toggle('btn-danger'); this.classList.toggle('btn-outline-light');" style="padding: 0.25rem 0.5rem;"><i class="fas fa-heart"></i></button>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-4 col-6">
-                                        <div class="position-relative overflow-hidden rounded mb-2" style="height: 200px; border: 1px solid var(--glass-border);">
+                                    <div class="col-md-4 col-12">
+                                        <div class="gallery-hover-container rounded mb-2" style="height: 200px; border: 1px solid var(--glass-border);">
                                             <img src="assets/images/maternity/maternity1.jpg" alt="Proof 3" style="width: 100%; height: 100%; object-fit: cover;">
-                                            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center gap-2" style="background: rgba(2, 6, 23, 0.65); opacity: 0; transition: opacity 0.3s ease;" onmouseover="this.style.opacity=1;" onmouseout="this.style.opacity=0;">
+                                            <div class="gallery-hover-overlay">
                                                 <a href="assets/images/maternity/maternity1.jpg" download class="btn btn-sm btn-light" style="padding: 0.25rem 0.5rem;"><i class="fas fa-download"></i></a>
                                                 <button class="btn btn-sm btn-outline-light" onclick="this.classList.toggle('btn-danger'); this.classList.toggle('btn-outline-light');" style="padding: 0.25rem 0.5rem;"><i class="fas fa-heart"></i></button>
                                             </div>
@@ -287,6 +296,9 @@
             </div>
         </div>
     </main>
+
+    <!-- Dashboard Sidebar Backdrop (Mobile & Tab) -->
+    <div class="dashboard-sidebar-backdrop" id="dashboard-sidebar-backdrop"></div>
 
 
 

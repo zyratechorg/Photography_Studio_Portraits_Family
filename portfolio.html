@@ -7,6 +7,8 @@
     <meta name="description"
         content="View our fine-art photography gallery featuring portrait sessions, cozy newborn portraits, maternity pictures, and family milestones.">
     <title>Studio Portfolio Gallery | Aura & Light Studio</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
     <!-- Stylesheets -->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
@@ -36,10 +38,20 @@
             .editorial-masonry {
                 grid-template-columns: repeat(2, 1fr);
             }
+            .editorial-masonry-item:last-child {
+                grid-column: span 2;
+                justify-self: center;
+                width: 100%;
+                max-width: calc(50% - 15px);
+            }
         }
         @media (max-width: 575px) {
             .editorial-masonry {
                 grid-template-columns: 1fr;
+            }
+            .editorial-masonry-item:last-child {
+                grid-column: auto;
+                max-width: 100%;
             }
         }
     </style>
@@ -55,7 +67,7 @@
             <nav class="d-flex align-items-center">
                 <ul class="studio-nav-menu d-flex list-unstyled m-0 gap-3" id="studio-nav-menu">
                     <li class="nav-item dropdown">
-                        <a href="index.html" class="studio-nav-link">Home</a>
+                        <a href="index.html" class="studio-nav-link">Home <i class="fas fa-chevron-down nav-dropdown-caret ms-1"></i></a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="index.html">Classic Editorial</a></li>
                             <li><a class="dropdown-item" href="home-2.html">Minimalist Studio</a></li>
@@ -66,7 +78,7 @@
                     <li><a href="blog.html" class="studio-nav-link">Blog</a></li>
                     <li><a href="contact.html" class="studio-nav-link">Contact</a></li>
                     <li><a href="dashboard.html" class="studio-nav-link">Dashboard</a></li>
-                    <li class="d-md-none"><a href="signup.html" class="studio-nav-link">Client Portal</a></li>
+                    <li class="mobile-only-signup mt-2"><a href="signup.html" class="btn-nav-signup">Sign Up</a></li>
                 </ul>
             </nav>
 

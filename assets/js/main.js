@@ -1,6 +1,11 @@
 /**
  * Photography Studio Main JavaScript Engine
  */
+// Force page scroll position to top on reload/transition
+if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     // -------------------------------------------------------------
     // 1. MOBILE MENU NAVIGATION & STICKY NAVBAR
@@ -35,6 +40,25 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // Mobile Dropdown Toggle Handler
+    const dropdownToggles = document.querySelectorAll('.nav-item.dropdown > a');
+    dropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+            if (window.innerWidth <= 991) {
+                const parentLi = toggle.parentElement;
+                const menu = parentLi.querySelector('.dropdown-menu');
+                if (menu) {
+                    const isOpen = parentLi.classList.contains('open');
+                    if (!isOpen) {
+                        e.preventDefault();
+                        document.querySelectorAll('.nav-item.dropdown').forEach(li => li.classList.remove('open'));
+                        parentLi.classList.add('open');
+                    }
+                }
+            }
+        });
+    });
 
     // -------------------------------------------------------------
     // 2. PORTFOLIO FILTER & MASONRY INTERACTION
@@ -228,6 +252,31 @@ document.addEventListener('DOMContentLoaded', () => {
                     icon.style.transform = 'rotate(45deg)';
                 }
             }
+        });
+    });
+
+    // -------------------------------------------------------------
+    // 8. BACK TO TOP BUTTON DYNAMIC INJECTION
+    // -------------------------------------------------------------
+    const backToTopBtn = document.createElement('button');
+    backToTopBtn.id = 'btn-back-to-top';
+    backToTopBtn.className = 'btn-back-to-top';
+    backToTopBtn.setAttribute('aria-label', 'Back to top');
+    backToTopBtn.innerHTML = '<i class="fas fa-chevron-up"></i>';
+    document.body.appendChild(backToTopBtn);
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('visible');
+        } else {
+            backToTopBtn.classList.remove('visible');
+        }
+    });
+
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
         });
     });
 });

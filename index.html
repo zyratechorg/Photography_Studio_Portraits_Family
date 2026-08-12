@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Capture your life's most precious milestones with our premium portrait & family photography studio. Timeless, warm, and artistic imagery.">
     <title>Aura & Light | Editorial Portrait & Family Photography Studio</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
     <!-- Stylesheets -->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
@@ -25,9 +27,9 @@
             <nav class="d-flex align-items-center">
                 <ul class="studio-nav-menu d-flex list-unstyled m-0 gap-3" id="studio-nav-menu">
                     <li class="nav-item dropdown">
-                        <a href="index.html" class="studio-nav-link active">Home</a>
+                        <a href="index.html" class="studio-nav-link active">Home <i class="fas fa-chevron-down nav-dropdown-caret ms-1"></i></a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="index.html">Classic Editorial</a></li>
+                            <li><a class="dropdown-item active" href="index.html">Classic Editorial</a></li>
                             <li><a class="dropdown-item" href="home-2.html">Minimalist Studio</a></li>
                         </ul>
                     </li>
@@ -36,7 +38,7 @@
                     <li><a href="blog.html" class="studio-nav-link">Blog</a></li>
                     <li><a href="contact.html" class="studio-nav-link">Contact</a></li>
                     <li><a href="dashboard.html" class="studio-nav-link">Dashboard</a></li>
-                    <li class="d-md-none"><a href="signup.html" class="studio-nav-link">Client Portal</a></li>
+                    <li class="mobile-only-signup mt-2"><a href="signup.html" class="btn-nav-signup">Sign Up</a></li>
                 </ul>
             </nav>
 
@@ -64,17 +66,41 @@
                     <p class="text-uppercase-tracking hero-reveal">Premium Photography Studio</p>
                     <h1 class="hero-title hero-reveal">Capturing the <br><span class="font-editorial-italic">poetry of connection</span></h1>
                     <p class="hero-subtitle hero-reveal mx-auto">A fine-art portrait studio specializing in emotional, warm, and timeless family, newborn, and lifestyle imagery.</p>
-                    <div class="d-flex justify-content-center gap-4 hero-reveal flex-wrap">
-                        <a href="services.html" class="btn-premium btn-premium-accent" style="margin-right: 1.25rem;">Book a Session</a>
-                        <a href="portfolio.html" class="btn-premium btn-premium-outline" style="color: #ffffff; border-color: #ffffff;">View Portfolio</a>
+                    <div class="d-flex justify-content-center gap-4 hero-reveal flex-wrap hero-btn-group">
+                        <a href="services.html" class="btn-premium btn-premium-accent">Book a Session</a>
+                        <a href="portfolio.html" class="btn-premium btn-premium-outline btn-hero-outline">View Portfolio</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Stats & Achievements -->
+    <section class="py-5 bg-surface" style="background-color: var(--color-surface);">
+        <div class="container py-5 text-center">
+            <div class="row g-4">
+                <div class="col-6 col-md-3 reveal-fade-up">
+                    <div class="counter-num" data-target="10">0</div><span class="highlight-text font-alt" style="font-size: 2rem;">+</span>
+                    <p class="text-uppercase-tracking mt-2 mb-0">Years of Craft</p>
+                </div>
+                <div class="col-6 col-md-3 reveal-fade-up">
+                    <div class="counter-num" data-target="350">0</div><span class="highlight-text font-alt" style="font-size: 2rem;">+</span>
+                    <p class="text-uppercase-tracking mt-2 mb-0">Happy Families</p>
+                </div>
+                <div class="col-6 col-md-3 reveal-fade-up">
+                    <div class="counter-num" data-target="25">0</div>
+                    <p class="text-uppercase-tracking mt-2 mb-0">Photography Awards</p>
+                </div>
+                <div class="col-6 col-md-3 reveal-fade-up">
+                    <div class="counter-num" data-target="98">0</div><span class="highlight-text font-alt" style="font-size: 2rem;">%</span>
+                    <p class="text-uppercase-tracking mt-2 mb-0">Client Referral Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Introduction Section -->
-    <section class="py-5" style="margin-top: 4rem;">
+    <section class="py-5">
         <div class="container py-5">
             <div class="row align-items-center">
                 <div class="col-lg-5 mb-5 mb-lg-0 reveal-fade-up">
@@ -196,30 +222,6 @@
                         <h4 class="font-alt">Digital Album Delivery</h4>
                         <p class="mb-0 text-muted">Access your password-secured client portal gallery to choose favorites, share albums, download prints, or order customized canvas framing.</p>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats & Achievements -->
-    <section class="py-5 bg-surface" style="background-color: var(--color-surface);">
-        <div class="container py-5 text-center">
-            <div class="row g-4">
-                <div class="col-6 col-md-3 reveal-fade-up">
-                    <div class="counter-num" data-target="10">0</div><span class="highlight-text font-alt" style="font-size: 2rem;">+</span>
-                    <p class="text-uppercase-tracking mt-2 mb-0">Years of Craft</p>
-                </div>
-                <div class="col-6 col-md-3 reveal-fade-up">
-                    <div class="counter-num" data-target="350">0</div><span class="highlight-text font-alt" style="font-size: 2rem;">+</span>
-                    <p class="text-uppercase-tracking mt-2 mb-0">Happy Families</p>
-                </div>
-                <div class="col-6 col-md-3 reveal-fade-up">
-                    <div class="counter-num" data-target="25">0</div>
-                    <p class="text-uppercase-tracking mt-2 mb-0">Photography Awards</p>
-                </div>
-                <div class="col-6 col-md-3 reveal-fade-up">
-                    <div class="counter-num" data-target="98">0</div><span class="highlight-text font-alt" style="font-size: 2rem;">%</span>
-                    <p class="text-uppercase-tracking mt-2 mb-0">Client Referral Rate</p>
                 </div>
             </div>
         </div>

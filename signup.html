@@ -7,6 +7,8 @@
     <meta name="description"
         content="Register your details to create an account in our client portal and start booking sessions.">
     <title>Client Sign Up | Aura & Light Studio</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
     <!-- Stylesheets -->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
@@ -20,14 +22,22 @@
 
 <body>
 
+    <!-- Top-Right Action Toolbar -->
+    <div class="auth-toolbar">
+        <button id="rtl-toggle-btn" class="nav-theme-btn" aria-label="Toggle RTL Mode" style="font-family: var(--font-alt); font-size: 0.75rem; font-weight: 500;">RTL</button>
+        <button id="theme-toggle-btn" class="nav-theme-btn" aria-label="Toggle Theme">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
     <!-- Centered Brand Header -->
-    <header class="py-5 text-center">
-        <a href="index.html" class="navbar-brand-logo mx-auto d-inline-block" style="font-size: 2.5rem;"><i class="fas fa-camera text-accent me-2"></i>AURA & LIGHT</a>
+    <header class="auth-header pt-4 pb-0 text-center">
+        <a href="index.html" class="navbar-brand-logo mx-auto d-inline-block"><i class="fas fa-camera text-accent me-2"></i>AURA & LIGHT</a>
     </header>
 
     <!-- Sign up form workspace -->
-    <main style="min-height: 70vh; padding-bottom: 5rem;" class="d-flex align-items-center">
-        <div class="container py-5">
+    <main style="min-height: 70vh; padding-bottom: 3rem;" class="d-flex align-items-center">
+        <div class="container py-2">
             <div id="signup-form-container" class="reveal-fade-up">
                 <div class="auth-panel">
                     <div class="text-center mb-4">
@@ -36,8 +46,7 @@
                         <p class="text-muted small">Access print vouchers, referral perks, and preview galleries.</p>
                     </div>
 
-                    <form id="studio-signup-form"
-                        onsubmit="event.preventDefault(); alert('Account registered! Redirecting to secure login...'); window.location.href = 'login.html';">
+                    <form id="studio-signup-form" onsubmit="handleSignup(event)">
                         <div class="form-group-studio">
                             <label for="signup-name">Full Name</label>
                             <input type="text" class="form-control-studio" id="signup-name" placeholder="John Doe"
@@ -50,8 +59,23 @@
                         </div>
                         <div class="form-group-studio">
                             <label for="signup-password">Password</label>
-                            <input type="password" class="form-control-studio" id="signup-password"
-                                placeholder="Min. 8 characters" required>
+                            <div class="password-input-wrapper">
+                                <input type="password" class="form-control-studio" id="signup-password"
+                                    placeholder="Min. 8 characters" required>
+                                <button type="button" class="password-toggle-btn" aria-label="Toggle Password Visibility">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group-studio">
+                            <label for="signup-confirm-password">Confirm Password</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" class="form-control-studio" id="signup-confirm-password"
+                                    placeholder="Re-enter password" required>
+                                <button type="button" class="password-toggle-btn" aria-label="Toggle Password Visibility">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="form-group-studio mb-4 d-flex align-items-center gap-2">
@@ -66,14 +90,13 @@
                     </form>
 
                     <!-- Social Sign-in Divider -->
-                    <div class="text-center my-4 font-alt position-relative">
-                        <span class="text-muted small px-3" style="background-color: var(--color-surface); z-index: 1; position: relative;">Or continue with</span>
-                        <div style="position: absolute; top: 50%; left: 0; right: 0; border-top: 1px solid var(--glass-border); z-index: 0;"></div>
+                    <div class="text-center my-4 font-alt">
+                        <span class="text-muted small">Or continue with</span>
                     </div>
 
                     <!-- Authentic Social Buttons -->
                     <div class="d-flex gap-3 justify-content-center mb-3">
-                        <button type="button" class="btn-premium btn-premium-outline flex-fill py-2 px-3 d-flex align-items-center justify-content-center gap-2" style="font-size: 0.85rem; background: rgba(255, 255, 255, 0.03); margin-right: 0.5rem;" onclick="alert('Google Sign-Up Connected!');">
+                        <button type="button" class="btn-premium btn-social-signin flex-fill py-2 px-3 d-flex align-items-center justify-content-center gap-2" style="margin-right: 0.5rem;" onclick="alert('Google Sign-Up Connected!');">
                             <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                 <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
                                 <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.15C3.26 21.3 7.31 24 12 24z"/>
@@ -82,7 +105,7 @@
                             </svg>
                             <span>Google</span>
                         </button>
-                        <button type="button" class="btn-premium btn-premium-outline flex-fill py-2 px-3 d-flex align-items-center justify-content-center gap-2" style="font-size: 0.85rem; background: rgba(255, 255, 255, 0.03);" onclick="alert('Apple ID Connected!');">
+                        <button type="button" class="btn-premium btn-social-signin flex-fill py-2 px-3 d-flex align-items-center justify-content-center gap-2" onclick="alert('Apple ID Connected!');">
                             <svg width="18" height="18" viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
                                 <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 52.3-15.2 69.5-34.3z"/>
                             </svg>
@@ -110,6 +133,36 @@
     <script src="assets/js/animations.js"></script>
     <script src="assets/js/client-dashboard.js"></script>
     <script src="assets/js/main.js"></script>
+    <script>
+        function handleSignup(event) {
+            event.preventDefault();
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+            if (password !== confirmPassword) {
+                alert('Error: Passwords do not match. Please verify.');
+                return false;
+            }
+            alert('Account registered! Redirecting to secure login...');
+            window.location.href = 'login.html';
+        }
+
+        document.querySelectorAll('.password-toggle-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const wrapper = btn.closest('.password-input-wrapper');
+                const input = wrapper.querySelector('input');
+                const icon = btn.querySelector('i');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        });
+    </script>
 </body>
 
 </html>

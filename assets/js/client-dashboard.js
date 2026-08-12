@@ -61,6 +61,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         panel.classList.add('d-none');
                     }
                 });
+                
+                // Reset scroll position to top
+                window.scrollTo(0, 0);
             });
         });
     }
@@ -211,5 +214,33 @@ document.addEventListener('DOMContentLoaded', () => {
                 toast.remove();
             }, 400);
         }, 4000);
+    }
+
+    // -------------------------------------------------------------
+    // 4. DASHBOARD SIDEBAR DRAWER SYSTEM (MOBILE & TAB)
+    // -------------------------------------------------------------
+    const sidebarToggle = document.getElementById('btn-dashboard-sidebar-toggle');
+    const sidebarCol = document.querySelector('.dashboard-sidebar-col');
+    const sidebarBackdrop = document.getElementById('dashboard-sidebar-backdrop');
+    const sidebarMenuLinks = document.querySelectorAll('.dashboard-sidebar-menu a');
+
+    if (sidebarToggle && sidebarCol && sidebarBackdrop) {
+        const toggleSidebar = () => {
+            sidebarCol.classList.toggle('active');
+            sidebarBackdrop.classList.toggle('active');
+        };
+
+        const closeSidebar = () => {
+            sidebarCol.classList.remove('active');
+            sidebarBackdrop.classList.remove('active');
+        };
+
+        sidebarToggle.addEventListener('click', toggleSidebar);
+        sidebarBackdrop.addEventListener('click', closeSidebar);
+
+        // Close sidebar when a tab link is clicked
+        sidebarMenuLinks.forEach(link => {
+            link.addEventListener('click', closeSidebar);
+        });
     }
 });
