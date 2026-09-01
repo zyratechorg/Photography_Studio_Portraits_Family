@@ -256,6 +256,8 @@ img {
     align-items: center;
     gap: 0.65rem;
     text-decoration: none !important;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .navbar-brand-logo i {
@@ -1272,10 +1274,12 @@ html[dir="rtl"] .auth-toolbar {
         font-size: 1.15rem !important;
     }
 
-    /* Hide RTL and Theme in header inside Dashboard page on mobile */
+    /* Ensure RTL and Theme toggle buttons are visible in dashboard header on mobile */
     .dashboard-header-toolbar #rtl-toggle-btn,
     .dashboard-header-toolbar #theme-toggle-btn {
-        display: none !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
     }
 
     .glass-card {
@@ -1324,8 +1328,29 @@ html[dir="rtl"] .auth-toolbar {
 }
 
 .auth-panel .navbar-brand-logo {
-    font-size: 1.5rem;
-    letter-spacing: 0.18em;
+    font-size: 2.15rem !important;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem !important;
+    transition: var(--transition-smooth);
+}
+
+.auth-panel .navbar-brand-logo i {
+    font-size: 2.35rem !important;
+    line-height: 1 !important;
+    color: var(--color-accent) !important;
+    display: inline-block;
+    filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.35));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.auth-panel .navbar-brand-logo:hover i {
+    transform: scale(1.1);
+    filter: drop-shadow(0 4px 12px rgba(212, 175, 55, 0.5));
 }
 
 .form-group-studio {
@@ -1479,6 +1504,10 @@ html[dir="rtl"] .password-toggle-btn {
     font-size: 1.25rem;
     color: var(--color-text-primary);
     text-decoration: none;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
 }
 .sidebar-brand-badge {
     font-family: var(--font-alt);
@@ -1487,6 +1516,7 @@ html[dir="rtl"] .password-toggle-btn {
     text-transform: uppercase;
     color: var(--color-accent);
     font-weight: 600;
+    white-space: nowrap !important;
 }
 
 /* Sidebar User Profile Card */
@@ -2656,6 +2686,15 @@ html[dir="rtl"] .palette-card {
         max-width: 50% !important;
         width: 50% !important;
     }
+
+    /* Fix brand name strictly in single line in side menu at 1024px */
+    .sidebar-brand-box .navbar-brand-logo {
+        white-space: nowrap !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        font-size: 1.25rem !important;
+    }
 }
 
 @media (max-width: 768px) {
@@ -2704,6 +2743,94 @@ html[dir="rtl"] .palette-card {
         flex: 0 0 100% !important;
         max-width: 100% !important;
         width: 100% !important;
+    }
+
+    /* Fix brand name strictly in single line in side menu at 768px */
+    .sidebar-brand-box .navbar-brand-logo {
+        white-space: nowrap !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        font-size: 1.2rem !important;
+    }
+
+    /* Auth panel brand scaling at 768px */
+    .auth-panel .navbar-brand-logo {
+        font-size: 1.95rem !important;
+    }
+    .auth-panel .navbar-brand-logo i {
+        font-size: 2.15rem !important;
+    }
+}
+
+/* Fix brand name strictly in single line in side menu on mobile and 360px views */
+@media (max-width: 480px) {
+    .dashboard-app-sidebar {
+        width: 280px !important;
+        max-width: calc(100vw - 32px) !important;
+    }
+    .sidebar-brand-box {
+        padding: 1.5rem 1.25rem 1rem !important;
+    }
+    .sidebar-brand-box .navbar-brand-logo {
+        white-space: nowrap !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        font-size: 1.15rem !important;
+        letter-spacing: 0.01em !important;
+    }
+    .sidebar-brand-badge {
+        white-space: nowrap !important;
+        font-size: 0.65rem !important;
+    }
+
+    /* Auth panel brand scaling at 480px */
+    .auth-panel {
+        padding: 2.25rem 1.35rem !important;
+    }
+    .auth-panel .navbar-brand-logo {
+        font-size: 1.7rem !important;
+        letter-spacing: 0.08em !important;
+        gap: 0.6rem !important;
+    }
+    .auth-panel .navbar-brand-logo i {
+        font-size: 1.85rem !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .dashboard-app-sidebar {
+        width: 270px !important;
+        max-width: calc(100vw - 20px) !important;
+    }
+    .sidebar-brand-box {
+        padding: 1.25rem 1rem 0.85rem !important;
+    }
+    .sidebar-brand-box .navbar-brand-logo {
+        font-size: 1.05rem !important;
+        white-space: nowrap !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        gap: 0.45rem !important;
+    }
+    .sidebar-brand-badge {
+        white-space: nowrap !important;
+        font-size: 0.62rem !important;
+    }
+
+    /* Auth panel brand scaling at 360px */
+    .auth-panel {
+        padding: 1.85rem 1rem !important;
+    }
+    .auth-panel .navbar-brand-logo {
+        font-size: 1.45rem !important;
+        letter-spacing: 0.05em !important;
+        gap: 0.45rem !important;
+    }
+    .auth-panel .navbar-brand-logo i {
+        font-size: 1.6rem !important;
     }
 }
 
