@@ -242,3 +242,14 @@
 .dark-theme input[type="time"] {
     color-scheme: dark !important;
 }
+
+/* Dashboard App Dark Theme Enhancements */
+.dark-theme .sidebar-profile-box {
+    background: rgba(255, 255, 255, 0.03);
+}
+.dark-theme .dashboard-welcome-banner {
+    background: linear-gradient(135deg, #111827 0%, rgba(233, 196, 106, 0.05) 100%);
+}
+.dark-theme .dashboard-topbar-header {
+    background-color: rgba(17, 24, 39, 0.85);
+}

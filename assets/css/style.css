@@ -1430,32 +1430,374 @@ html[dir="rtl"] .password-toggle-btn {
     left: 1rem;
 }
 
-/* Dashboard Inner Shell */
-.dashboard-sidebar-menu {
-    list-style: none;
-    border-right: 1px solid var(--glass-border);
-    height: 100%;
-    padding-right: 2rem;
+/* ==========================================================================
+   FULL-HEIGHT DOCK DASHBOARD APP LAYOUT & SIDEBAR
+   ========================================================================== */
+.dashboard-app-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    position: relative;
 }
 
+/* Sidebar Docked in Left Corner (Top to Bottom) */
+.dashboard-app-sidebar {
+    width: 280px;
+    min-width: 280px;
+    max-width: 280px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    left: 0;
+    background-color: var(--color-surface);
+    border-right: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    z-index: 1030;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--glass-border) transparent;
+    transition: var(--transition-smooth);
+}
+.dashboard-app-sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+.dashboard-app-sidebar::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 4px;
+}
+
+/* Sidebar Brand Header */
+.sidebar-brand-box {
+    padding: 1.75rem 1.5rem 1.25rem;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+.sidebar-brand-box .navbar-brand-logo {
+    font-size: 1.25rem;
+    color: var(--color-text-primary);
+    text-decoration: none;
+}
+.sidebar-brand-badge {
+    font-family: var(--font-alt);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+/* Sidebar User Profile Card */
+.sidebar-profile-box {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    background: rgba(255, 255, 255, 0.02);
+}
+.sidebar-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-accent), #8b6b3e);
+    color: #020617;
+    font-family: var(--font-alt);
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+}
+.sidebar-profile-info {
+    overflow: hidden;
+}
+.sidebar-profile-name {
+    font-family: var(--font-alt);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.sidebar-profile-tier {
+    font-family: var(--font-alt);
+    font-size: 0.72rem;
+    color: var(--color-accent);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.sidebar-profile-tier i {
+    font-size: 0.65rem;
+}
+
+/* Sidebar Navigation Menu */
+.sidebar-nav-body {
+    flex: 1;
+    padding: 1.25rem 1rem;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-section-title {
+    font-family: var(--font-alt);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-secondary);
+    opacity: 0.75;
+    padding: 0 0.5rem 0.6rem;
+    margin: 0;
+}
+.dashboard-sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-right: none;
+}
+.dashboard-sidebar-menu li {
+    margin-bottom: 0.35rem;
+}
 .dashboard-menu-link {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 1rem 1.25rem;
-    color: var(--color-text-secondary);
+    gap: 0.85rem;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
     font-family: var(--font-alt);
+    font-size: 0.9rem;
     font-weight: 500;
-    font-size: 0.95rem;
-    border-radius: 4px;
-    margin-bottom: 0.5rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    position: relative;
+    border-left: 3px solid transparent;
+}
+.dashboard-menu-link i {
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+    color: var(--color-text-secondary);
     transition: var(--transition-smooth);
 }
-
-.dashboard-menu-link:hover,
+.dashboard-menu-link:hover {
+    background-color: rgba(212, 175, 55, 0.08);
+    color: var(--color-text-primary);
+    transform: translateX(3px);
+}
+.dashboard-menu-link:hover i {
+    color: var(--color-accent);
+}
 .dashboard-menu-link.active {
-    background-color: var(--color-primary);
-    color: var(--color-surface);
+    background-color: rgba(212, 175, 55, 0.14);
+    color: var(--color-accent);
+    font-weight: 600;
+    border-left-color: var(--color-accent);
+}
+.dashboard-menu-link.active i {
+    color: var(--color-accent);
+}
+.dashboard-menu-badge {
+    margin-left: auto;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 12px;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+/* Print Voucher Perk Card */
+.sidebar-voucher-box {
+    margin: 1.25rem 0.25rem 0.5rem;
+    padding: 0.9rem 1rem;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.03));
+    border: 1px dashed var(--color-accent);
+    border-radius: 8px;
+    font-family: var(--font-alt);
+}
+.sidebar-voucher-box .voucher-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.2rem;
+}
+.sidebar-voucher-box .voucher-desc {
+    font-size: 0.72rem;
+    color: var(--color-text-secondary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Sidebar Footer Actions */
+.sidebar-footer-box {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--glass-border);
+    background: rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: auto;
+}
+.sidebar-footer-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    font-family: var(--font-alt);
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+.sidebar-footer-link:hover {
+    color: var(--color-text-primary);
+    background: rgba(255, 255, 255, 0.04);
+}
+.sidebar-footer-link.logout-link {
+    color: #ef4444 !important;
+}
+.sidebar-footer-link.logout-link:hover {
+    background: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Main Dashboard Content Area */
+.dashboard-app-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+}
+
+/* Dashboard Topbar */
+.dashboard-topbar-header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1010;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+.dashboard-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-alt);
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+.dashboard-breadcrumb span.active-crumb {
+    color: var(--color-text-primary);
+    font-weight: 500;
+}
+
+/* Dashboard Workspace Body */
+.dashboard-body-workspace {
+    padding: 2.5rem 2.5rem 4rem;
+    flex: 1;
+}
+
+/* Welcome Section */
+.dashboard-welcome-banner {
+    background: linear-gradient(135deg, var(--color-surface) 0%, rgba(212, 175, 55, 0.06) 100%);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 2.25rem 2.5rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+.dashboard-welcome-banner::after {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+.dashboard-welcome-title {
+    font-family: var(--font-heading);
+    font-size: 2.3rem;
+    color: var(--color-text-primary);
+    margin: 0.35rem 0 0.5rem;
+}
+.dashboard-welcome-desc {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    max-width: 650px;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+.dashboard-metric-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+.dashboard-metric-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--color-bg);
+    border: 1px solid var(--glass-border);
+    padding: 0.45rem 1rem;
+    border-radius: 30px;
+    font-family: var(--font-alt);
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+.dashboard-metric-pill strong {
+    color: var(--color-text-primary);
+}
+.dashboard-metric-pill i {
+    color: var(--color-accent);
+}
+
+/* RTL Overrides for Dashboard App Layout */
+html[dir="rtl"] .dashboard-app-sidebar {
+    left: auto;
+    right: 0;
+    border-right: none;
+    border-left: 1px solid var(--glass-border);
+}
+html[dir="rtl"] .dashboard-menu-link {
+    border-left: none;
+    border-right: 3px solid transparent;
+}
+html[dir="rtl"] .dashboard-menu-link.active {
+    border-right-color: var(--color-accent);
+}
+html[dir="rtl"] .dashboard-menu-link:hover {
+    transform: translateX(-3px);
+}
+html[dir="rtl"] .dashboard-menu-badge {
+    margin-left: 0;
+    margin-right: auto;
+}
+html[dir="rtl"] .dashboard-welcome-banner::after {
+    right: auto;
+    left: -50px;
 }
 
 .dashboard-widget-card {
@@ -2259,24 +2601,48 @@ html[dir="rtl"] .palette-card {
     }
 
     /* 4. Client Dashboard specific layout adjustments */
-    .cinematic-hero-section {
-        height: 25vh !important;
-        min-height: 180px !important;
+    .dashboard-app-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: -320px !important;
+        width: 300px !important;
+        height: 100vh !important;
+        z-index: 1100 !important;
+        box-shadow: var(--shadow-lg) !important;
+        background-color: var(--color-surface) !important;
+        border-right: 1px solid var(--glass-border) !important;
+        transition: left 0.4s cubic-bezier(0.25, 1, 0.5, 1), right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
-    .cinematic-hero-section .container.py-5 {
-        padding-top: 1.5rem !important;
-        padding-bottom: 1.5rem !important;
+    .dashboard-app-sidebar.active {
+        left: 0 !important;
     }
 
-    .dashboard-main {
-        padding: 2.5rem 0 !important;
+    html[dir="rtl"] .dashboard-app-sidebar {
+        left: auto !important;
+        right: -320px !important;
+        border-right: none !important;
+        border-left: 1px solid var(--glass-border) !important;
     }
 
-    /* 5. Center and expand dashboard panel workspace column when sidebar is off-canvas */
-    #client-dashboard-workspace .col-lg-9 {
-        flex: 0 0 100% !important;
-        max-width: 100% !important;
+    html[dir="rtl"] .dashboard-app-sidebar.active {
+        right: 0 !important;
+    }
+
+    .dashboard-topbar-header {
+        padding: 1rem 1.25rem !important;
+    }
+
+    .dashboard-body-workspace {
+        padding: 1.5rem 1.25rem 3rem !important;
+    }
+
+    .dashboard-welcome-banner {
+        padding: 1.5rem 1.5rem !important;
+    }
+
+    .dashboard-welcome-title {
+        font-size: 1.85rem !important;
     }
 
     /* 6. Show dashboard sidebar toggle hamburger menu button */
@@ -2311,8 +2677,26 @@ html[dir="rtl"] .palette-card {
     }
 
     /* 3. Further reduce dashboard page spacing on mobile & small tablet views */
-    .dashboard-main {
-        padding: 1.5rem 0 !important;
+    .dashboard-body-workspace {
+        padding: 1.25rem 0.85rem 2.5rem !important;
+    }
+
+    .dashboard-welcome-banner {
+        padding: 1.35rem 1rem !important;
+    }
+
+    .dashboard-welcome-title {
+        font-size: 1.5rem !important;
+    }
+
+    .dashboard-metric-pill-row {
+        gap: 0.5rem;
+    }
+
+    .dashboard-metric-pill {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.75rem;
+        width: 100%;
     }
 
     /* 4. Blog Palette cards stack to single column on mobile */
